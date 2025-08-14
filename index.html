@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEBIX - Tu Web No Es Un Lujo</title>
+    <meta name="description" content="Diseño web profesional para emprendedores. Crea tu presencia online con WEBIX y haz crecer tu negocio.">
+    
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="img/webix-logo.png?version=1">
+    <link rel="shortcut icon" type="image/png" href="img/webix-logo.png?version=1">
+    <link href="https://api.fontshare.com/v2/css?f[]=gerbil@400,900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        /* Organic Shape Decorations */
+        .services-decoration::before {
+            content: "";
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #119DA4, #0891B2);
+            border-radius: 50% 30% 70% 40%;
+            opacity: 0.1;
+            top: 10%;
+            right: -100px;
+            z-index: -1;
+        }
+
+        .services-decoration::after {
+            content: "";
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: #FFE900;
+            border-radius: 30% 70% 50% 40%;
+            opacity: 0.15;
+            bottom: 20%;
+            left: -75px;
+            z-index: -1;
+        }
+
+        :root {
+            --purple: #AF4D98;
+            --teal: #119DA4;
+            --teal-light: #0891B2;
+            --orange: #FF7B00;
+            --yellow: #FFE900;
+            --navy: #002A55;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-900: #111827;
+        }
+        
+        body {
+            font-family: 'Nunito Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            @apply text-gray-900 bg-white;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Nunito Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            @apply font-bold;
+        }
+        
+        .highlight-orange {
+            @apply text-orange-500;
+        }
+        
+        .highlight-yellow {
+            @apply text-yellow-400;
+        }
+        
+        .underline-teal {
+            @apply relative inline-block;
+        }
+        
+        .underline-teal::after {
+            content: '';
+            @apply absolute bottom-1 left-0 w-full h-2 bg-teal-400 bg-opacity-30 -z-10;
+            transform: scaleX(1);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .animate-pulse-slow {
+            animation: pulse 6s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .font-gerbil {
+            font-family: 'Gerbil', sans-serif;
+        }
+        
+        .shape-blob {
+            @apply absolute rounded-full opacity-10;
+            filter: blur(40px);
+        }
+        
+        .shape-blob.one {
+            @apply bg-purple-500 w-64 h-64 -top-20 -right-20;
+            animation: blob-one 15s infinite;
+        }
+        
+        .shape-blob.two {
+            @apply bg-teal-500 w-96 h-96 -bottom-40 -left-20;
+            animation: blob-two 20s infinite;
+        }
+        
+        @keyframes blob-one {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(30px, 50px) scale(1.1); }
+            50% { transform: translate(20px, -20px) scale(0.9); }
+            75% { transform: translate(-20px, 20px) scale(1.1); }
+        }
+        
+        @keyframes blob-two {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(-30px, -50px) scale(1.2); }
+            50% { transform: translate(-20px, 20px) scale(0.8); }
+            75% { transform: translate(20px, -20px) scale(1.1); }
+        }
+        
+        .service-card {
+            @apply p-8 rounded-2xl bg-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100;
+        }
+        
+        .service-icon {
+            @apply text-4xl mb-4 transition-transform duration-300;
+        }
+        
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .faq-item {
+            @apply border border-gray-200 rounded-xl p-6 mb-4 transition-all duration-300 hover:border-orange-400;
+        }
+        
+        .faq-question {
+            @apply flex justify-between items-center cursor-pointer py-2 font-semibold text-lg;
+        }
+        
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            @apply pl-1; /* Match the button text indentation */
+        }
+        
+        .faq-icon {
+            transition: transform 0.3s ease;
+            color: #f97316;
+            font-size: 1.25rem;
+            line-height: 1.75rem;
+            font-weight: 700;
+        }
+        
+        .faq-toggle:hover .faq-icon {
+            color: #ea580c;
+        }
+        
+        .dice-decoration {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .dice-decoration::after {
+            content: '🎲🎲';
+            position: absolute;
+            right: -2.5rem;
+            top: -0.5rem;
+            font-size: 1.5rem;
+            line-height: 2rem;
+            opacity: 0.8;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        @media (max-width: 768px) {
+            .dice-decoration::after {
+                right: -1.5rem;
+                top: -0.25rem;
+                font-size: 1.25rem;
+                line-height: 1.75rem;
+            }
+        }
+        
+        /* Footer Animations */
+        .footer-animated-bg {
+            background: linear-gradient(-45deg, #119DA4, #0891B2, #119DA4, #14B8A6);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Floating Particles */
+        .footer-particles {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .footer-particles::before,
+        .footer-particles::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .footer-particles::before {
+            width: 100px;
+            height: 100px;
+            background: white;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .footer-particles::after {
+            width: 60px;
+            height: 60px;
+            background: #FFE900;
+            top: 60%;
+            right: 15%;
+            animation-delay: 3s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        /* Title Entrance Animation */
+        @keyframes titleEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.8);
+            }
+            50% {
+                opacity: 0.8;
+                transform: translateY(-10px) scale(1.05);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Shimmering Title Effect */
+        .giant-title {
+            background: linear-gradient(45deg, white, #f0f9ff, white);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: 
+                shimmer 3s ease-in-out infinite,
+                titleEntrance 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+        }
+        
+        /* Stagger animations for footer elements */
+        .footer-subtitle { 
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+        
+        .footer-cta { 
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+        
+        .footer-contact { 
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+        
+        /* Wave Separator */
+        .wave-separator {
+            position: relative;
+        }
+        
+        .wave-separator::before {
+            content: "";
+            position: absolute;
+            top: -1px;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 1200 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1200 120L0 16.48V0h1200v120z' fill='%23ffffff'/%3E%3C/svg%3E");
+            background-size: cover;
+        }
+        
+        .faq-item.active .faq-answer {
+            @apply max-h-96 py-4;
+        }
+        
+        .testimonial-card {
+            @apply bg-white p-8 rounded-2xl shadow-md h-full flex flex-col;
+            min-width: 300px;
+            scroll-snap-align: start;
+        }
+        
+        .testimonial-content {
+            @apply flex-grow italic text-gray-700 mb-6;
+        }
+        
+        .testimonial-author {
+            @apply flex items-center mt-auto;
+        }
+        
+        .testimonial-scroll {
+            scroll-behavior: smooth;
+            scroll-snap-type: x mandatory;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-menu {
+                @apply absolute top-full left-0 w-full bg-white shadow-lg py-4 px-6 transform -translate-y-2 opacity-0 invisible transition-all duration-300 ease-in-out;
+            }
+            
+            .nav-menu.active {
+                @apply translate-y-0 opacity-100 visible;
+            }
+            
+            .hamburger {
+                @apply cursor-pointer;
+            }
+            
+            .hamburger span {
+                @apply block w-6 h-0.5 bg-gray-900 my-1.5 transition-all duration-300;
+            }
+            
+            .hamburger.active span:first-child {
+                transform: translateY(8px) rotate(45deg);
+            }
+            
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active span:last-child {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+        }
+        
+        /* Estilos para el menú hamburguesa */
+        .hamburger {
+            width: 24px;
+            height: 20px;
+            position: relative;
+            cursor: pointer;
+            z-index: 60;
+        }
+        
+        /* Estilos para el menú móvil activo */
+        .nav-menu.active {
+            max-height: 500px; /* Altura suficiente para el menú */
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        /* Ajuste para el hero cuando el menú está abierto */
+        body.menu-open {
+            overflow: hidden;
+        }
+        
+        /* Asegurar que el header tenga un z-index adecuado */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Background Shapes -->
+    <div class="shape-blob one"></div>
+    <div class="shape-blob two"></div>
+    
+    <!-- Header -->
+    <header class="fixed w-full bg-white bg-opacity-90 backdrop-blur-sm z-50 shadow-sm">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#inicio" class="flex items-center">
+                <img src="img/webix-logo.png" alt="WEBIX Logo" class="h-8 md:h-10 w-auto" />
+            </a>
+            
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="#inicio" class="font-semibold text-gray-700 hover:text-purple-600 transition-colors">Inicio</a>
+                <a href="#servicios" class="font-semibold text-gray-700 hover:text-purple-600 transition-colors">Servicios</a>
+                <a href="#testimonios" class="font-semibold text-gray-700 hover:text-purple-600 transition-colors">Testimonios</a>
+                <a href="#faqs" class="font-semibold text-gray-700 hover:text-purple-600 transition-colors">FAQs</a>
+                <a href="https://wa.me/525533145233?text=Hola%20WEBIX,%20me%20interesa%20saber%20más%20sobre%20sus%20servicios" target="_blank" class="font-semibold text-white bg-gradient-to-r from-purple-500 to-teal-500 px-4 py-2 rounded-full hover:opacity-90 transition-opacity">Contacto</a>
+            </nav>
+            
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden">
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <div class="md:hidden nav-menu absolute top-full left-0 w-full bg-white shadow-md transform origin-top transition-all duration-300 ease-in-out max-h-0 overflow-hidden">
+            <div class="container mx-auto px-4 py-4 space-y-3">
+                <a href="#inicio" class="block py-3 px-4 font-semibold text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">Inicio</a>
+                <a href="#servicios" class="block py-3 px-4 font-semibold text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">Servicios</a>
+                <a href="#testimonios" class="block py-3 px-4 font-semibold text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">Testimonios</a>
+                <a href="#faqs" class="block py-3 px-4 font-semibold text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">FAQs</a>
+                <a href="https://wa.me/525533145233?text=Hola%20WEBIX,%20me%20interesa%20saber%20más%20sobre%20sus%20servicios" target="_blank" class="block py-3 px-4 font-semibold text-white bg-gradient-to-r from-purple-500 to-teal-500 rounded-full text-center hover:opacity-90 transition-opacity">
+                    Contacto
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="pt-24 pb-16 md:pt-36 md:pb-28 relative overflow-hidden bg-gradient-to-br from-gray-50 to-white">
+        <!-- Decorative Shapes -->
+        <div class="absolute top-0 right-0 w-1/2 h-full overflow-hidden">
+            <div class="absolute top-1/4 -right-24 w-96 h-96 bg-purple-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+            <div class="absolute top-1/2 -right-20 w-80 h-80 bg-teal-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+            <div class="absolute bottom-0 right-0 w-64 h-64 bg-yellow-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center">
+                <!-- Hero Content -->
+                <div class="lg:w-1/2 mb-12 lg:mb-0 fade-in">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-6 font-['Gerbil',sans-serif] tracking-tight">
+                        Tener una <span class="bg-[#FFE900] px-2 py-1 rounded-md">web</span> no es un lujo.<br>
+                        <span class="relative">
+                            <span class="relative z-10">Es el primer paso para crecer.</span>
+                            <span class="absolute bottom-0 left-0 w-full h-3 bg-yellow-200 opacity-40 -z-0 transform -rotate-1"></span>
+                        </span>
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8 max-w-lg leading-relaxed">
+                        Lleva tu negocio al siguiente nivel con una presencia digital profesional que genere confianza y atraiga más clientes.
+                    </p>
+                    <!-- CTA and Client References -->
+                    <div class="mt-8">
+                        <div class="flex flex-col md:flex-row md:items-center gap-6">
+                            <!-- CTA Button -->
+                            <a href="https://wa.me/525533145233?text=Hola%20WEBIX,%20quiero%20empezar%20mi%20proyecto%20web%20hoy" target="_blank" class="inline-block bg-gradient-to-r from-purple-500 to-teal-500 text-white font-semibold px-10 py-4 rounded-full text-center hover:opacity-90 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-purple-200 whitespace-nowrap">
+                                Empecemos hoy
+                            </a>
+                            
+                            <!-- Client References -->
+                            <div class="flex items-center mt-4 md:mt-0">
+                                <div class="flex -space-x-3">
+                                    <div class="w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-white overflow-hidden shadow-md hover:z-10 hover:scale-110 transition-transform duration-300">
+                                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&h=200&fit=crop&crop=faces" alt="Web Design Client" class="w-full h-full object-cover">
+                                    </div>
+                                    <div class="w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-white overflow-hidden shadow-md hover:z-10 hover:scale-110 transition-transform duration-300">
+                                        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=200&h=200&fit=crop&crop=faces" alt="E-commerce Client" class="w-full h-full object-cover">
+                                    </div>
+                                    <div class="w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-white overflow-hidden shadow-md hover:z-10 hover:scale-110 transition-transform duration-300">
+                                        <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=200&h=200&fit=crop&crop=faces" alt="SEO Client" class="w-full h-full object-cover">
+                                    </div>
+                                    <div class="w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-white bg-gradient-to-br from-purple-100 to-teal-50 flex items-center justify-center text-purple-600 font-semibold text-xs md:text-sm shadow-md hover:z-10 hover:scale-110 transition-transform duration-300">
+                                        +197
+                                    </div>
+                                </div>
+                                <p class="ml-3 text-sm text-gray-600 whitespace-nowrap">Clientes satisfechos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hero Image - Modern Device Showcase -->
+                <div class="lg:w-1/2 relative fade-in" style="animation-delay: 0.2s">
+                    <div class="relative z-10">
+                        <!-- Main Laptop Mockup -->
+                        <div class="bg-white rounded-2xl shadow-2xl transform rotate-1 overflow-hidden border-8 border-white relative z-20">
+                            <div class="h-8 flex items-center px-4 bg-gray-100 border-b border-gray-200">
+                                <div class="flex space-x-2">
+                                    <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                                    <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                                    <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                                </div>
+                                <div class="flex-1 text-center text-xs font-medium text-gray-500">www.tuwebprofesional.com</div>
+                            </div>
+                            <div class="h-80 bg-gradient-to-br from-purple-500 to-blue-600 relative overflow-hidden">
+                                <!-- Modern Web Design Showcase -->
+                                <div class="absolute inset-0 flex items-center justify-center p-4">
+                                    <div class="text-center text-white">
+                                        <div class="text-3xl font-bold mb-2">¡Bienvenidos!</div>
+                                        <div class="text-lg opacity-90">Diseño Web Moderno</div>
+                                    </div>
+                                </div>
+                                <!-- Decorative Elements -->
+                                <div class="absolute top-1/4 -right-10 w-32 h-32 bg-white/10 rounded-full"></div>
+                                <div class="absolute bottom-1/4 -left-10 w-40 h-40 bg-white/10 rounded-full"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Floating Phone Mockup -->
+                        <div class="absolute -bottom-6 -left-6 w-40 h-72 bg-white rounded-3xl shadow-2xl transform rotate-6 border-4 border-white overflow-hidden z-30 transition-all duration-500 hover:-translate-y-2 hover:rotate-3">
+                            <div class="h-8 bg-gray-100 border-b border-gray-200 flex items-center justify-center">
+                                <div class="w-16 h-4 bg-gray-300 rounded-full"></div>
+                            </div>
+                            <div class="h-64 bg-gradient-to-b from-blue-400 to-purple-500 flex items-center justify-center">
+                                <div class="text-center text-white p-4">
+                                    <div class="text-2xl mb-1">¡Hola!</div>
+                                    <div class="text-xs opacity-80">Tu App Móvil</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Floating Tablet Mockup -->
+                        <div class="absolute -top-8 -right-8 w-56 h-40 bg-white rounded-xl shadow-2xl transform -rotate-6 border-4 border-white overflow-hidden z-10 transition-all duration-500 hover:-translate-y-2 hover:-rotate-3">
+                            <div class="h-6 bg-gray-100 border-b border-gray-200"></div>
+                            <div class="h-34 bg-gradient-to-r from-pink-400 to-rose-400 flex items-center justify-center">
+                                <div class="text-center text-white p-2">
+                                    <div class="text-lg font-bold">¡Visítanos!</div>
+                                    <div class="text-xs">Diseños Responsivos</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Decorative Elements -->
+                        <div class="absolute -top-12 -left-12 w-48 h-48 bg-purple-100 rounded-full mix-blend-multiply filter blur-xl opacity-50 animate-blob animation-delay-2000"></div>
+                        <div class="absolute bottom-0 right-0 w-64 h-64 bg-teal-100 rounded-full mix-blend-multiply filter blur-xl opacity-40 animate-blob animation-delay-4000"></div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+    </section>
+
+    <!-- Desafíos Digitales Section -->
+    <section id="desafios" class="py-24 bg-white relative overflow-hidden">
+        <div class="absolute top-1/4 -right-32 w-96 h-96 bg-purple-50 rounded-full mix-blend-multiply filter blur-3xl opacity-70"></div>
+        
+        <div class="container mx-auto px-4">
+            <!-- Section Header -->
+            <div class="text-center mb-20 fade-in">
+                <h2 class="inline-block px-6 py-2 bg-orange-500 text-white text-lg font-bold rounded-full mb-6 transform transition-all duration-300 hover:scale-105">
+                    Desafíos Digitales
+                </h2>
+                <p class="text-4xl md:text-5xl font-bold text-gray-900 mb-6 max-w-4xl mx-auto leading-tight">
+                    Supera los obstáculos que frenan tu negocio
+                </p>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Identificamos y solucionamos los problemas que impiden que tu negocio destaque en línea.
+                </p>
+            </div>
+            
+            <!-- Challenges Grid -->
+            <div class="grid md:grid-cols-3 gap-12 relative z-10 max-w-6xl mx-auto">
+                <!-- Challenge 1 -->
+                <div class="bg-white p-8 rounded-2xl transform transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 fade-in" style="animation-delay: 0.1s">
+                    <div class="text-7xl font-bold text-purple-600 mb-6 opacity-90">01</div>
+                    <div class="h-1 w-16 bg-gradient-to-r from-purple-500 to-pink-500 mb-6 rounded-full"></div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Invisibilidad en línea</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Si no apareces en las primeras posiciones de Google, estás perdiendo el 75% del tráfico potencial. Te ayudamos a destacar.
+                    </p>
+                </div>
+                
+                <!-- Challenge 2 -->
+                <div class="bg-white p-8 rounded-2xl transform transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 fade-in" style="animation-delay: 0.2s">
+                    <div class="text-7xl font-bold text-purple-600 mb-6 opacity-90">02</div>
+                    <div class="h-1 w-16 bg-gradient-to-r from-blue-500 to-cyan-400 mb-6 rounded-full"></div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Diseño anticuado</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        El 94% de los usuarios juzgan la credibilidad de un negocio por su diseño web. Damos una imagen profesional y actual.
+                    </p>
+                </div>
+                
+                <!-- Challenge 3 -->
+                <div class="bg-white p-8 rounded-2xl transform transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 fade-in" style="animation-delay: 0.3s">
+                    <div class="text-7xl font-bold text-purple-600 mb-6 opacity-90">03</div>
+                    <div class="h-1 w-16 bg-gradient-to-r from-orange-500 to-yellow-400 mb-6 rounded-full"></div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Mala experiencia móvil</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        El 79% de las compras online se realizan desde móviles. Creamos sitios rápidos y fáciles de usar en cualquier dispositivo.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- CTA Section -->
+            <div class="mt-20 text-center fade-in" style="animation-delay: 0.4s">
+                <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6">¿Listo para superar estos desafíos?</h3>
+                <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+                    No dejes que estos problemas frenen el crecimiento de tu negocio. Te ayudamos a resolverlos.
+                </p>
+                <a href="#footer-cta" class="inline-block bg-gradient-to-r from-purple-600 to-orange-500 text-white font-bold px-8 py-4 rounded-full hover:shadow-lg hover:-translate-y-1 transition-all duration-300 transform">
+                    Quiero solucionarlo
+                </a>
+            </div>
+        </div>
+        
+
+    </section>
+
+    <!-- Servicios Section -->
+    <section id="servicios" class="py-16 md:py-24 bg-white relative overflow-hidden services-decoration">
+        <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+            <!-- Section Title -->
+            <div class="text-center mb-12 md:mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold">
+                    El sitio que tu negocio <span class="bg-[#FF7B00] text-white px-2 rounded-md">merece</span> comienza aquí
+                </h2>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white border border-gray-100 p-6 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 fade-in" style="animation-delay: 0.1s">
+                    <div class="text-3xl mb-4 text-[#FF7B00]">✨</div>
+                    <h3 class="text-xl font-semibold mb-3 text-[#002A55]">Diseño personalizado</h3>
+                    <p class="text-gray-600 leading-relaxed">Creamos sitios web únicos que reflejan la esencia de tu marca y cautivan a tu audiencia desde el primer vistazo.</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white border border-gray-100 p-6 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 fade-in" style="animation-delay: 0.2s">
+                    <div class="text-3xl mb-4 text-[#FF7B00]">🛠️</div>
+                    <h3 class="text-xl font-semibold mb-3 text-[#002A55]">Mantenimiento</h3>
+                    <p class="text-gray-600 leading-relaxed">Actualizaciones y soporte continuo para que tu sitio funcione perfectamente en todo momento.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white border border-gray-100 p-6 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 fade-in" style="animation-delay: 0.3s">
+                    <div class="text-3xl mb-4 text-[#FF7B00]">🌐</div>
+                    <h3 class="text-xl font-semibold mb-3 text-[#002A55]">Dominio y Hosting</h3>
+                    <p class="text-gray-600 leading-relaxed">Gestionamos todo el alojamiento para que no tengas que preocuparte por aspectos técnicos.</p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-white border border-gray-100 p-6 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 fade-in" style="animation-delay: 0.4s">
+                    <div class="text-3xl mb-4 text-[#FF7B00]">🎯</div>
+                    <h3 class="text-xl font-semibold mb-3 text-[#002A55]">Optimizado SEO</h3>
+                    <p class="text-gray-600 leading-relaxed">Posicionamos tu sitio en los primeros resultados de búsqueda para atraer más clientes cualificados.</p>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="bg-white border border-gray-100 p-6 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 fade-in" style="animation-delay: 0.5s">
+                    <div class="text-3xl mb-4 text-[#FF7B00]">⚡</div>
+                    <h3 class="text-xl font-semibold mb-3 text-[#002A55]">Entrega Rápida</h3>
+                    <p class="text-gray-600 leading-relaxed">Tu sitio web estará listo en tiempo récord sin comprometer la calidad del diseño.</p>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="bg-white border border-gray-100 p-6 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 fade-in" style="animation-delay: 0.6s">
+                    <div class="text-3xl mb-4 text-[#FF7B00]">💬</div>
+                    <h3 class="text-xl font-semibold mb-3 text-[#002A55]">Atención Personal</h3>
+                    <p class="text-gray-600 leading-relaxed">Te acompañamos en cada paso con un trato cercano y profesional.</p>
+                </div>
+            </div>
+
+            <!-- Decorative Elements -->
+            <div class="absolute -z-10">
+                <div class="absolute top-1/4 -right-20 w-64 h-64 bg-[#119DA4] rounded-full mix-blend-multiply filter blur-2xl opacity-10"></div>
+                <div class="absolute bottom-1/4 -left-20 w-80 h-80 bg-[#FFE900] rounded-full mix-blend-multiply filter blur-2xl opacity-10"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios Section -->
+    <section id="testimonios" class="py-16 md:py-24 bg-gray-50 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+            <!-- Título y subtítulo -->
+            <div class="text-center mb-12 md:mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                    Así se ve la <span class="bg-orange-500 text-white px-2 py-1 rounded">confianza</span> en acción
+                    <span class="block w-16 h-1 bg-teal-400 mx-auto mt-2"></span>
+                </h2>
+                <p class="text-gray-600 text-lg md:text-xl">Clientes reales, resultados reales</p>
+            </div>
+
+            <!-- Tarjeta de testimonio principal -->
+            <div class="bg-gradient-to-br from-orange-400 to-orange-600 p-8 md:p-12 rounded-2xl shadow-2xl max-w-4xl mx-auto transform transition-all duration-300 hover:scale-[1.02]">
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <!-- Avatar -->
+                    <div class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-white flex-shrink-0 flex items-center justify-center text-2xl md:text-3xl font-bold text-gray-800">
+                        MR
+                    </div>
+                    
+                    <!-- Contenido -->
+                    <div class="text-center md:text-left">
+                        <!-- Comillas decorativas -->
+                        <div class="text-orange-200 text-6xl absolute top-4 left-4 md:top-8 md:left-8">"</div>
+                        
+                        <!-- Testimonio -->
+                        <p class="text-white text-lg md:text-xl leading-relaxed mb-6 relative z-10">
+                            Desde que lanzamos nuestra nueva web con Webix, hemos visto un incremento del 40% en consultas. El diseño es exactamente lo que necesitábamos: profesional, rápido y que convierte visitantes en clientes. Su equipo nos acompañó en cada paso.
+                        </p>
+                        
+                        <!-- Información del cliente -->
+                        <div class="mt-6">
+                            <h4 class="text-white text-xl font-semibold">María Rodríguez</h4>
+                            <p class="text-orange-100 text-sm md:text-base">Marketing Envolvente Pty Ltd.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Indicadores de navegación -->
+            <div class="flex justify-center gap-2 mt-8">
+                <button class="w-3 h-3 rounded-full bg-orange-600 hover:bg-orange-500 transition-all duration-300 hover:scale-110" aria-label="Testimonio 1"></button>
+                <button class="w-3 h-3 rounded-full bg-orange-200 hover:bg-orange-500 transition-all duration-300 hover:scale-110" aria-label="Testimonio 2"></button>
+                <button class="w-3 h-3 rounded-full bg-orange-200 hover:bg-orange-500 transition-all duration-300 hover:scale-110" aria-label="Testimonio 3"></button>
+                <button class="w-3 h-3 rounded-full bg-orange-200 hover:bg-orange-500 transition-all duration-300 hover:scale-110" aria-label="Testimonio 4"></button>
+            </div>
+        </div>
+    
+            <!-- Trust Badges -->
+            <div class="mt-16 flex flex-wrap justify-center gap-8 items-center opacity-80">
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-purple-600">+50</div>
+                    <div class="text-gray-600">Clientes felices</div>
+                </div>
+                <div class="h-12 w-px bg-gray-200 hidden md:block"></div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-teal-600">4.9/5</div>
+                    <div class="text-gray-600">Valoración promedio</div>
+                </div>
+                <div class="h-12 w-px bg-gray-200 hidden md:block"></div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-orange-500">100%</div>
+                    <div class="text-gray-600">Soporte garantizado</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Floating Elements -->
+        <div class="absolute -bottom-20 right-1/4 w-80 h-80 bg-purple-100 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+    </section>
+
+    <!-- FAQs Section -->
+    <section id="faqs" class="py-16 md:py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
+            <!-- Título con ilustración -->
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">
+                    Todo lo que necesitas saber, 
+                    <span class="bg-yellow-400 px-2 py-1 rounded">sin rodeos</span>
+                    <span class="hidden md:inline-block ml-2 text-2xl">🎲🎲</span>
+                </h2>
+                <p class="text-gray-600 text-lg">Preguntas frecuentes sobre nuestros servicios</p>
+            </div>
+            
+            <!-- Lista de FAQs con acordeón -->
+            <div class="space-y-4 max-w-4xl mx-auto">
+                <!-- FAQ 1 -->
+                <div class="border border-gray-200 rounded-lg bg-white hover:border-gray-300 transition-colors overflow-hidden">
+                    <button 
+                        class="faq-toggle w-full text-left p-4 md:p-6 flex justify-between items-center"
+                        aria-expanded="false"
+                        aria-controls="faq1"
+                    >
+                        <span class="text-lg md:text-xl font-semibold text-gray-900 hover:text-orange-500 transition-colors">
+                            ¿Qué incluye exactamente el servicio de diseño web?
+                        </span>
+                        <span class="text-gray-400 text-xl transition-transform duration-200">+</span>
+                    </button>
+                    <div id="faq1" class="faq-content overflow-hidden max-h-0 transition-all duration-300">
+                        <div class="px-4 md:px-6 pb-4 md:pb-6 text-gray-600 text-base md:text-lg leading-relaxed">
+                            Incluye el diseño personalizado de tu sitio, desarrollo responsive, dominio por 1 año, hosting optimizado, configuración de Google Analytics, optimización básica de SEO, y 3 meses de soporte técnico. Todo listo para que solo te enfoques en hacer crecer tu negocio.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="border border-gray-200 rounded-lg bg-white hover:border-gray-300 transition-colors overflow-hidden">
+                    <button 
+                        class="faq-toggle w-full text-left p-4 md:p-6 flex justify-between items-center"
+                        aria-expanded="false"
+                        aria-controls="faq2"
+                    >
+                        <span class="text-lg md:text-xl font-semibold text-gray-900 hover:text-orange-500 transition-colors">
+                            ¿En cuánto tiempo estará lista mi página web?
+                        </span>
+                        <span class="text-gray-400 text-xl transition-transform duration-200">+</span>
+                    </button>
+                    <div id="faq2" class="faq-content overflow-hidden max-h-0 transition-all duration-300">
+                        <div class="px-4 md:px-6 pb-4 md:pb-6 text-gray-600 text-base md:text-lg leading-relaxed">
+                            Tu sitio web estará completamente terminado y en línea en máximo 5 días hábiles. Esto incluye el diseño, desarrollo, pruebas y configuración. Te mantenemos informado del progreso diariamente para que sepas exactamente en qué etapa estamos.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="border border-gray-200 rounded-lg bg-white hover:border-gray-300 transition-colors overflow-hidden">
+                    <button 
+                        class="faq-toggle w-full text-left p-4 md:p-6 flex justify-between items-center"
+                        aria-expanded="false"
+                        aria-controls="faq3"
+                    >
+                        <span class="text-lg md:text-xl font-semibold text-gray-900 hover:text-orange-500 transition-colors">
+                            ¿Qué tipo de negocios pueden contratar este servicio?
+                        </span>
+                        <span class="text-gray-400 text-xl transition-transform duration-200">+</span>
+                    </button>
+                    <div id="faq3" class="faq-content overflow-hidden max-h-0 transition-all duration-300">
+                        <div class="px-4 md:px-6 pb-4 md:pb-6 text-gray-600 text-base md:text-lg leading-relaxed">
+                            Trabajamos con todo tipo de negocios: servicios profesionales, tiendas locales, restaurantes, consultores, talleres, clínicas, y más. Si necesitas atraer más clientes online, podemos ayudarte sin importar tu giro comercial.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="border border-gray-200 rounded-lg bg-white hover:border-gray-300 transition-colors overflow-hidden">
+                    <button 
+                        class="faq-toggle w-full text-left p-4 md:p-6 flex justify-between items-center"
+                        aria-expanded="false"
+                        aria-controls="faq4"
+                    >
+                        <span class="text-lg md:text-xl font-semibold text-gray-900 hover:text-orange-500 transition-colors">
+                            ¿Qué pasa si ya tengo una página web?
+                        </span>
+                        <span class="text-gray-400 text-xl transition-transform duration-200">+</span>
+                    </button>
+                    <div id="faq4" class="faq-content overflow-hidden max-h-0 transition-all duration-300">
+                        <div class="px-4 md:px-6 pb-4 md:pb-6 text-gray-600 text-base md:text-lg leading-relaxed">
+                            ¡Perfecto! Podemos renovar completamente tu sitio actual o crear uno nuevo desde cero. Analizamos tu situación particular y te recomendamos la mejor opción. Si decides renovar, migramos todo tu contenido importante al nuevo diseño.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="border border-gray-200 rounded-lg bg-white hover:border-gray-300 transition-colors overflow-hidden">
+                    <button 
+                        class="faq-toggle w-full text-left p-4 md:p-6 flex justify-between items-center"
+                        aria-expanded="false"
+                        aria-controls="faq5"
+                    >
+                        <span class="text-lg md:text-xl font-semibold text-gray-900 hover:text-orange-500 transition-colors">
+                            ¿Qué pasa si no tengo redes sociales?
+                        </span>
+                        <span class="text-gray-400 text-xl transition-transform duration-200">+</span>
+                    </button>
+                    <div id="faq5" class="faq-content overflow-hidden max-h-0 transition-all duration-300">
+                        <div class="px-4 md:px-6 pb-4 md:pb-6 text-gray-600 text-base md:text-lg leading-relaxed">
+                            No hay problema. Te ayudamos a crearlas desde cero (Facebook, Instagram) y las conectamos con tu nueva web. También te damos una guía básica de cómo usarlas para promocionar tu negocio. El objetivo es que tengas todo integrado.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 6 -->
+                <div class="border border-gray-200 rounded-lg bg-white hover:border-gray-300 transition-colors overflow-hidden">
+                    <button 
+                        class="faq-toggle w-full text-left p-4 md:p-6 flex justify-between items-center"
+                        aria-expanded="false"
+                        aria-controls="faq6"
+                    >
+                        <span class="text-lg md:text-xl font-semibold text-gray-900 hover:text-orange-500 transition-colors">
+                            ¿Puedo actualizar mi página después de entregada?
+                        </span>
+                        <span class="text-gray-400 text-xl transition-transform duration-200">+</span>
+                    </button>
+                    <div id="faq6" class="faq-content overflow-hidden max-h-0 transition-all duration-300">
+                        <div class="px-4 md:px-6 pb-4 md:pb-6 text-gray-600 text-base md:text-lg leading-relaxed">
+                            Sí, absolutamente. Tu sitio incluye un panel de administración fácil de usar donde puedes cambiar textos, fotos y precios cuando quieras. Además, los primeros 3 meses incluyen soporte para cualquier actualización que necesites.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 7 -->
+                <div class="border border-gray-200 rounded-lg bg-white hover:border-gray-300 transition-colors overflow-hidden">
+                    <button 
+                        class="faq-toggle w-full text-left p-4 md:p-6 flex justify-between items-center"
+                        aria-expanded="false"
+                        aria-controls="faq7"
+                    >
+                        <span class="text-lg md:text-xl font-semibold text-gray-900 hover:text-orange-500 transition-colors">
+                            ¿Qué incluye el mantenimiento después del primer año?
+                        </span>
+                        <span class="text-gray-400 text-xl transition-transform duration-200">+</span>
+                    </button>
+                    <div id="faq7" class="faq-content overflow-hidden max-h-0 transition-all duration-300">
+                        <div class="px-4 md:px-6 pb-4 md:pb-6 text-gray-600 text-base md:text-lg leading-relaxed">
+                            Después del primer año, puedes contratar nuestro plan de mantenimiento que incluye: actualizaciones de seguridad, backups automáticos, hosting premium, soporte técnico prioritario y hasta 2 cambios de contenido por mes. Es completamente opcional.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+            </div>
+        </div>
+    </section>
+
+    
+    <!-- Footer -->
+    <footer class="bg-[#119DA4] text-white relative overflow-hidden py-12 md:py-24">
+        <!-- Animated Gradient Background -->
+        <div class="absolute inset-0 bg-gradient-to-r from-teal-500 to-teal-600 animate-gradient"></div>
+        
+        <!-- Floating Particles -->
+        <div class="particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        
+        <div class="max-w-4xl mx-auto px-4 md:px-6 relative z-10">
+            <!-- Main Content -->
+            <div class="flex flex-col lg:flex-row items-center justify-between">
+                <!-- Contact Info -->
+                <div class="footer-contact text-center lg:text-left mb-10 lg:mb-0">
+                    <h3 class="footer-subtitle text-xl md:text-2xl font-bold mb-4 md:mb-6">Contacto</h3>
+                    <div class="space-y-2 md:space-y-3 text-teal-100">
+                        <div class="flex items-center justify-center lg:justify-start">
+                            <span class="mr-2">📧</span>
+                            <a href="mailto:hola@webix.com.mx" class="hover:text-white transition-colors">hola@webix.com.mx</a>
+                        </div>
+                        <div class="flex items-center justify-center lg:justify-start">
+                            <span class="mr-2">📱</span>
+                            <a href="https://wa.me/525533145233" class="hover:text-white transition-colors">+52 55 3314 5233</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- CTA Section -->
+                <div class="text-center">
+                    <h2 class="text-3xl md:text-5xl lg:text-6xl font-black mb-6 md:mb-8 scroll-reveal">
+                        ¡HAGAMOS ESTO REALIDAD!
+                    </h2>
+                    <div class="footer-cta mt-6 md:mt-8">
+                        <a href="https://wa.me/525533145233?text=Hola%20WEBIX,%20quiero%20empezar%20mi%20proyecto%20web%20hoy" target="_blank" class="inline-block bg-gradient-to-r from-[#AF4D98] to-purple-600 text-white font-bold px-8 md:px-12 py-3 md:py-4 rounded-full hover:opacity-90 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                            Empecemos hoy
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Divider -->
+            <div class="border-t border-teal-400/30 my-8 md:my-12"></div>
+            
+            <!-- Bottom Bar -->
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <!-- Social Icons -->
+                <div class="flex space-x-6 mb-6 md:mb-0">
+                    <a href="https://wa.me/525533145233?text=Hola%20WEBIX,%20me%20interesa%20saber%20más%20sobre%20sus%20servicios" target="_blank" class="text-2xl hover:scale-110 transition-transform" aria-label="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="https://www.instagram.com/webix" target="_blank" class="text-2xl hover:scale-110 transition-transform" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.facebook.com/webix" target="_blank" class="text-2xl hover:scale-110 transition-transform" aria-label="Facebook">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                </div>
+                
+                <!-- Copyright -->
+                <div class="text-teal-200 text-sm md:text-base">
+                    &copy; 2025 Webix. Todos los derechos reservados.
+                </div>
+            </div>
+        </div>
+        
+        <style>
+            /* Entrance Animations */
+            @keyframes titleEntrance {
+                0% {
+                    opacity: 0;
+                    transform: translateY(50px) scale(0.8);
+                }
+                50% {
+                    opacity: 0.8;
+                    transform: translateY(-10px) scale(1.05);
+                }
+                100% {
+                    opacity: 1;
+                    transform: translateY(0) scale(1);
+                }
+            }
+
+            /* Animated Gradient */
+            .footer-animated-bg {
+                background: linear-gradient(-45deg, #119DA4, #0891B2, #119DA4, #14B8A6);
+                background-size: 400% 400%;
+                animation: gradientShift 8s ease infinite;
+            }
+
+            @keyframes gradientShift {
+                0% { background-position: 0% 50%; }
+                50% { background-position: 100% 50%; }
+                100% { background-position: 0% 50%; }
+            }
+
+            /* Floating Particles */
+            .footer-particles {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                overflow: hidden;
+                z-index: 0;
+            }
+
+            .footer-particles::before,
+            .footer-particles::after {
+                content: "";
+                position: absolute;
+                border-radius: 50%;
+                opacity: 0.1;
+                animation: float 6s ease-in-out infinite;
+            }
+
+            .footer-particles::before {
+                width: 100px;
+                height: 100px;
+                background: white;
+                top: 20%;
+                left: 10%;
+                animation-delay: 0s;
+            }
+
+            .footer-particles::after {
+                width: 60px;
+                height: 60px;
+                background: #FFE900;
+                top: 60%;
+                right: 15%;
+                animation-delay: 3s;
+            }
+
+            @keyframes float {
+                0% { transform: translateY(0) scale(1); opacity: 0.1; }
+                50% { transform: translateY(-30px) scale(1.1); opacity: 0.15; }
+                100% { transform: translateY(0) scale(1); opacity: 0.1; }
+            }
+
+            /* Title styles with entrance animation */
+            .giant-title {
+                background: linear-gradient(45deg, white, #f0f9ff, white);
+                background-size: 200% 200%;
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+                animation: 
+                    shimmer 3s ease-in-out infinite,
+                    titleEntrance 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+                display: inline-block;
+                opacity: 0; /* Start hidden for animation */
+            }
+            
+            /* Stagger animations */
+            .footer-subtitle { 
+                opacity: 0;
+                animation: fadeInUp 0.6s ease-out forwards;
+                animation-delay: 0.2s; 
+            }
+            
+            .footer-cta { 
+                opacity: 0;
+                animation: fadeInUp 0.6s ease-out forwards;
+                animation-delay: 0.4s; 
+            }
+            
+            .footer-contact { 
+                opacity: 0;
+                animation: fadeInUp 0.6s ease-out forwards;
+                animation-delay: 0.6s; 
+            }
+            
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            @keyframes shimmer {
+                0% { background-position: 0% 50%; }
+                100% { background-position: 200% 50%; }
+            }
+
+            /* Wave separator */
+            .wave-separator {
+                position: relative;
+            }
+
+            .wave-separator::before {
+                content: "";
+                position: absolute;
+                top: -1px;
+                left: 0;
+                width: 100%;
+                height: 40px;
+                background: url("data:image/svg+xml,%3Csvg viewBox='0 0 1200 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1200 120L0 16.48V0h1200v120z' fill='%23119DA4'/%3E%3C/svg>");
+                background-size: cover;
+            }
+
+            /* Scroll Reveal Animation */
+            .scroll-reveal {
+                opacity: 0;
+                transform: translateY(30px);
+                transition: opacity 0.8s ease, transform 0.8s ease;
+            }
+            
+            .scroll-reveal.visible {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        </style>
+        
+        <script>
+            // Scroll Reveal Animation
+            document.addEventListener('DOMContentLoaded', function() {
+                const title = document.querySelector('.scroll-reveal');
+                
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                        }
+                    });
+                }, { threshold: 0.2 });
+                
+                observer.observe(title);
+                
+                // Create particles
+                const particlesContainer = document.querySelector('.particles');
+                for (let i = 0; i < 10; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.style.width = Math.random() * 20 + 10 + 'px';
+                    particle.style.height = particle.style.width;
+                    particle.style.top = Math.random() * 100 + '%';
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.animation = `float ${Math.random() * 10 + 15}s infinite ${i % 2 === 0 ? 'normal' : 'reverse'} linear`;
+                    particle.style.animationDelay = Math.random() * 5 + 's';
+                    particlesContainer.appendChild(particle);
+                }
+            });
+        </script>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // FAQ Accordion Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const faqButtons = document.querySelectorAll('.faq-toggle');
+            
+            faqButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const content = this.nextElementSibling;
+                    const icon = this.querySelector('span:last-child');
+                    const isOpen = content.style.maxHeight !== '0px' && content.style.maxHeight !== '';
+                    
+                    // Close all other FAQs
+                    faqButtons.forEach(otherButton => {
+                        if (otherButton !== this) {
+                            const otherContent = otherButton.nextElementSibling;
+                            const otherIcon = otherButton.querySelector('span:last-child');
+                            otherContent.style.maxHeight = '0px';
+                            otherIcon.textContent = '+';
+                            otherButton.setAttribute('aria-expanded', 'false');
+                        }
+                    });
+                    
+                    // Toggle current FAQ
+                    if (isOpen) {
+                        content.style.maxHeight = '0px';
+                        icon.textContent = '+';
+                        this.setAttribute('aria-expanded', 'false');
+                    } else {
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                        icon.textContent = '−';
+                        this.setAttribute('aria-expanded', 'true');
+                    }
+                });
+                
+                // Keyboard navigation
+                button.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this.click();
+                    }
+                });
+            });
+            
+            // Add smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+
+        // Mobile menu and smooth scrolling functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+            const body = document.body;
+            
+            if (hamburger && navMenu) {
+                // Toggle menu on hamburger click
+                hamburger.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                    body.classList.toggle('menu-open');
+                });
+                
+                // Close menu when clicking on a link
+                const navLinks = navMenu.querySelectorAll('a');
+                navLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        hamburger.classList.remove('active');
+                        navMenu.classList.remove('active');
+                        body.classList.remove('menu-open');
+                    });
+                });
+            }
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        // Cerrar el menú móvil si está abierto
+                        if (navMenu && navMenu.classList.contains('active')) {
+                            hamburger.classList.remove('active');
+                            navMenu.classList.remove('active');
+                            body.classList.remove('menu-open');
+                        }
+                        
+                        // Desplazamiento suave al hacer clic en un enlace
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80, // Ajuste para el encabezado fijo
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const faqItem = button.closest('.faq-item');
+                const answer = button.nextElementSibling;
+                const icon = button.querySelector('.faq-icon');
+                
+                // Toggle the active class on the FAQ item
+                faqItem.classList.toggle('active');
+                
+                // Toggle the answer visibility
+                if (answer.style.maxHeight) {
+                    answer.style.maxHeight = null;
+                    icon.textContent = '+';
+                    button.setAttribute('aria-expanded', 'false');
+                } else {
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                    icon.textContent = '−';
+                    button.setAttribute('aria-expanded', 'true');
+                }
+                
+                // Close other open FAQ items
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    if (item !== faqItem) {
+                        item.classList.remove('active');
+                        const otherAnswer = item.querySelector('.faq-answer');
+                        const otherIcon = item.querySelector('.faq-icon');
+                        if (otherAnswer && otherIcon) {
+                            otherAnswer.style.maxHeight = null;
+                            otherIcon.textContent = '+';
+                            item.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+                        }
+                    }
+                });
+            });
+        });
+
+        // Testimonial Carousel
+        let currentSlide = 0;
+        const testimonials = document.querySelectorAll('.testimonial-card');
+        const dots = document.querySelectorAll('.dot');
+        
+        function showSlide(index) {
+            // Hide all testimonials
+            testimonials.forEach((testimonial, i) => {
+                testimonial.style.transform = `translateX(${100 * (i - index)}%)`;
+                testimonial.setAttribute('aria-hidden', 'true');
+            });
+            
+            // Update active dot
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('bg-purple-600', i === index);
+                dot.classList.toggle('bg-gray-300', i !== index);
+                dot.setAttribute('aria-current', i === index ? 'true' : 'false');
+            });
+            
+            // Show current testimonial
+            if (testimonials[index]) {
+                testimonials[index].setAttribute('aria-hidden', 'false');
+            }
+        }
+        
+        // Initialize carousel
+        if (testimonials.length > 0 && dots.length > 0) {
+            // Set initial positions
+            testimonials.forEach((testimonial, i) => {
+                testimonial.style.transition = 'transform 0.5s ease-in-out';
+                testimonial.style.transform = `translateX(${100 * i}%)`;
+            });
+            
+            // Dot navigation
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    currentSlide = index;
+                    showSlide(currentSlide);
+                });
+            });
+            
+            // Auto-advance slides
+            setInterval(() => {
+                currentSlide = (currentSlide + 1) % testimonials.length;
+                showSlide(currentSlide);
+            }, 8000);
+            
+            // Show first slide
+            showSlide(0);
+        }
+
+        // Scroll animations
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        function checkScroll() {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+        
+        // Initial check
+        checkScroll();
+        
+        // Check on scroll
+        window.addEventListener('scroll', checkScroll);
+        
+        // Form validation
+        const contactForm = document.getElementById('contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Simple validation
+                const name = this.querySelector('input[name="name"]');
+                const email = this.querySelector('input[name="email"]');
+                const message = this.querySelector('textarea[name="message"]');
+                let isValid = true;
+                
+                // Reset error states
+                [name, email, message].forEach(field => {
+                    field.classList.remove('border-red-500');
+                    const errorElement = field.nextElementSibling;
+                    if (errorElement && errorElement.classList.contains('error-message')) {
+                        errorElement.remove();
+                    }
+                });
+                
+                // Validate name
+                if (!name.value.trim()) {
+                    showError(name, 'Por favor ingresa tu nombre');
+                    isValid = false;
+                }
+                
+                // Validate email
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email.value.trim())) {
+                    showError(email, 'Por favor ingresa un correo electrónico válido');
+                    isValid = false;
+                }
+                
+                // Validate message
+                if (!message.value.trim()) {
+                    showError(message, 'Por favor ingresa tu mensaje');
+                    isValid = false;
+                }
+                
+                if (isValid) {
+                    // Here you would typically send the form data to a server
+                    // For now, we'll just show a success message
+                    alert('¡Gracias por tu mensaje! Nos pondremos en contacto contigo pronto.');
+                    this.reset();
+                }
+            });
+            
+            function showError(field, message) {
+                field.classList.add('border-red-500');
+                const errorElement = document.createElement('p');
+                errorElement.className = 'error-message text-red-500 text-sm mt-1';
+                errorElement.textContent = message;
+                field.parentNode.insertBefore(errorElement, field.nextSibling);
+            }
+        }
+    </script>
+</body>
+</html>
